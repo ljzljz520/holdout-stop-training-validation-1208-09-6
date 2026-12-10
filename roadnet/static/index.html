@@ -45,6 +45,48 @@
     </div>
   </aside>
 </main>
+<section id="brief-panel" class="card brief-panel">
+  <h2>到站预测简报 · 编制 / 发布 / 复查</h2>
+  <div class="brief-toolbar">
+    <label>截止时刻
+      <input id="brief-cutoff" type="datetime-local" step="60">
+    </label>
+    <label>模型状态
+      <select id="brief-model"></select>
+    </label>
+    <button id="brief-demo-btn">载入验收批次（30 提前 + 30 补到）</button>
+    <button id="brief-preview-btn">按站预览</button>
+    <button id="brief-publish-btn">确认无误，发布原版</button>
+    <span class="brief-sep"></span>
+    <input id="brief-open-id" placeholder="编号，如 BR-0001" class="brief-id-input">
+    <button id="brief-open-btn">按编号调出</button>
+    <button id="brief-revise-btn">迟到资料出修订版</button>
+    <button id="brief-compare-btn">原版 / 修订对照</button>
+    <button id="brief-download-btn">下载当前版本 JSON</button>
+    <span class="brief-import-label">
+      <input id="brief-import-file" type="file" accept="application/json,.json" hidden>
+      <button id="brief-import-btn" type="button">导入原版包</button>
+    </span>
+  </div>
+  <div id="brief-audit" class="brief-audit"></div>
+  <div id="brief-summary" class="brief-summary"></div>
+  <div class="brief-grid">
+    <div class="brief-col">
+      <h3>按站账目（有效预测 / 未作答 / 实到 / 迟到）</h3>
+      <div id="brief-stations" class="scrollbox brief-stations"></div>
+    </div>
+    <div class="brief-col">
+      <h3>逐站班次明细与分档</h3>
+      <div id="brief-detail" class="scrollbox brief-detail"><div class="small">先载入批次并预览，或按编号调出已发布简报。</div></div>
+    </div>
+  </div>
+  <div id="brief-compare"></div>
+  <div class="brief-list-wrap">
+    <h3>版本库（凭编号随时重开）</h3>
+    <div id="brief-list" class="brief-list"></div>
+  </div>
+</section>
 <script src="/app.js"></script>
+<script src="/briefing.js"></script>
 </body>
 </html>

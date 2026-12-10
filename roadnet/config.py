@@ -6,6 +6,7 @@ import os
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT, "data")
 RUNS_DIR = os.path.join(ROOT, "runs")
+BRIEF_DIR = os.path.join(RUNS_DIR, "briefings")
 SAMPLE_DIR = os.path.join(DATA_DIR, "sample_config")
 STATIC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "static")
 LIB_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "libfit.so")
@@ -22,6 +23,11 @@ N_FEATURES = 4
 N_THREADS = 4
 PERF_BUDGET_S = 1.8
 REF_TOL = 1e-3
+
+# Arrival briefing acceptance knobs.
+BRIEF_PROB_TOL = 0.00025
+BRIEF_BROWSE_BUDGET_S = 2.0
+BRIEF_BIG_RECORDS = 4_000_000
 
 os.makedirs(RUNS_DIR, exist_ok=True)
 os.makedirs(SAMPLE_DIR, exist_ok=True)
