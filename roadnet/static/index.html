@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>路网盲站隔离训练台</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header>
+  <div class="brand">路网盲站隔离训练台</div>
+  <div class="controls">
+    <label>分区数 K
+      <input id="k-input" type="number" min="1" max="32" value="4">
+    </label>
+    <button id="run-btn">跑一轮实训</button>
+    <button id="manifest-btn">导出双训练清单</button>
+    <select id="select-mode">
+      <option value="rect">矩形圈选</option>
+      <option value="circle">圆形圈选</option>
+      <option value="lasso">自由套索</option>
+    </select>
+    <button id="apply-blind-btn">把圈中站设为盲测</button>
+    <button id="clear-blind-btn">恢复示例盲站</button>
+  </div>
+</header>
+<main>
+  <section id="map-panel">
+    <canvas id="map" width="820" height="760"></canvas>
+    <div id="map-hint">拖动平移 · 滚轮缩放 · 用左侧模式在地图上直接圈定留出站</div>
+  </section>
+  <aside id="side">
+    <div id="status" class="card"></div>
+    <div id="rounds-card" class="card">
+      <h3>已封存轮次</h3>
+      <div id="rounds"></div>
+    </div>
+    <div id="metrics-card" class="card">
+      <h3>评定点（点击查看原始车次）</h3>
+      <div id="metrics"></div>
+    </div>
+    <div id="detail-card" class="card hidden">
+      <h3 id="detail-title">单站对照</h3>
+      <div id="detail"></div>
+    </div>
+  </aside>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

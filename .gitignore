@@ -23,3 +23,10 @@ __pycache__/
 *.log
 .env
 .env.*
+
+# generated datasets, sealed runs and native build artifact
+/data/
+/runs/
+roadnet/libfit.so
+__pycache__/
+*.pyc
